@@ -43,6 +43,63 @@ I've experimented with a default class feature, where if the confidence of all c
 ### Fitness
 I'm currently calculating fitness on a class-by-class performance. Originally, I used a fitness that counted the number of correct classifications. Using this, I was able to get 92% accuracy on the training dataset (Wow!)! However, considering that the first 2 classes make up 92% of the dataset (and there are 10 classes, and the first two are "Nothing" and "One-pair"), I basically made a classifier that could distinguish between nothing and one-pair, which isn't the best. My current fitness function takes the percent accuracy of each class, and adds them up. So, each class can contribute up to 100 points to the fitness, and with 10 classes, that's a maximum fitness of 1000 points (perfect classification of training set). This is good, cuz I can learn the more complicated classes, but bad because it's generally not very good at learning the bigger classes, so my classification accuracy is usually <50%. So yeah, that kinda sucks, but hey, at least I know what a Royal Flush looks like!
 ## Population
-This is where it all goes down. This is where the chromosomes are born, this is where they die. This is where legends are made!
+This is where it all goes down. This is where the chromosomes are born, this is where they die. This is where legends are made! (I'm bored and tired, ok?)
 
-Anyways... This is basically a list of chromosomes. In this class, the crossover, mutations, population initialization, and fitness computations take place. This is basically where all the genetic algorithm stuff is. I've also got lots of features in here that I've implemented, and that can be turned on by assigning certain properties to certain values. I don't know if I can remember every single feature I implemented in hopes of improvement, but I'll try! But before that, I'll go over the basic genetic algorithm stuff.
+Anyways... This class is basically a list of chromosomes. In this class, the crossover, mutations, population initialization, and fitness computations take place. This is basically where all the genetic algorithm stuff is. I've also got lots of features in here that I've implemented, and that can be turned on by assigning certain properties to certain values. I don't know if I can remember every single feature I implemented in hopes of improvement, but I'll try! But before that, I'll go over the basic genetic algorithm stuff.
+### Population Initialization
+Population initialization randomly generates a fixed number of chromosomes, equal to the population_size parameter. Each chromosome has a random number of genes (maximum equal to max_genes), and each gene has a random number of conditions (maximum equal to max_conds). All fundamental parameters of the Chromosomes and Genes are initialized randomly.
+### Crossover
+This is where parents are selected to breed together to make children for the new generation. The process is pretty much like this:
+1) Select parents (a parent can only be selected once)
+2) Use the genes of parent to breed new children (genes randomly assigned to children)
+3) Mutate children (multiple kinds of mutations)
+4) Remove any children without genes
+5) Remove any genes without conditions
+6) Trim the population as needed
+7) Add children to population
+
+In step 1), there is the selection process, where the parents can be selected. There are 3 selection methods: **rank** selection, **roulette** selection, and **random** selection. Each selection method is in itself random, however the different methods have different selection probability distributions. The selection method is chosen randomly for each selection. After a parent has been selected, it is now no longer a candidate for a new selection. This is to keep up diversity in a population, and avoid situations where every gene had the same parent, cuz that can really slow down the evolution process, as it would then be solely relying on mutations to progress the population. The selection methods are described as follows:
+#### Random Selection
+In this method, each chromosome has an equal probability of being selected as parent. This method is used for selection **11.11%** of the time.
+#### Roulette Selection
+In this method, the probability of selecting a chromosome for crossover is directly proportional to the chromosome's fitness. This method is used for selection **44.44%** of the time.
+#### Rank Selection
+In this method, the probability of selecting a chromosome for crossover is directly proportional to the chromosome's rank. The rank is determined by sorting the chromosomes in ascending order by fitness. The rank is its position in the list. The chromosome with the highest fitness will have a rank equal to the length of the list, and the chromosome with the lowest fitness will have a rank equal to 1. This method is used for selection **44.44%** of the time.
+
+In step 2), the parent genes are used to make new children. This works by going through each gene of both parents, and randomly assigning the genes to different children. 
+
+In step 3), the children are mutated. Look at the mutation section for more info.
+
+Step 4-6 are cleanup steps, where anything that is not useful and would only slow down classification is removed.
+
+In step 7, the children are added to the population. The population is sorted by fitness, and the chromosomes with the lowest fitness are removed to make way for the children. However, when the **lifetime** parameter of the population is set to a value > 0, only chromosomes older than the lifetime will die (where lifetime is measured in generations).
+### Mutations
+There are many kinds of mutations, and mutations can be applied either to chromosomes, or their genes. There are three kinds of **chromosome** mutations: 
+1) Insertion
+2) Deletion
+3) Default Class Mutation
+#### Chromosome Insertion
+Insertion randomly adds genes into the chromosome. It can insert up to a maximum of max_genes, and each of max_genes has a probability of insertion.
+#### Chromosome Deletion
+Deletion randomly removes genes from the chromosome. It loops through each gene, and deletes it with a given probability. This probability is reduced if genes have a high mutation resistance. **WARNING**: If mutation resistance > probability of deletion, the gene will never be removed through deletion.
+#### Chromosome Default Class Mutation
+The default/fallback class of a chromosome is randomly assigned a new value, with a given probability.
+
+All gene mutations' probabilities of mutation are reduced by the mutation resistance. There are 5 kinds of **gene** mutations:
+1) Insertion
+2) Deletion
+3) Recombination
+4) Class Mutation
+5) Confidence Mutation
+#### Gene Insertion
+Insertion randomly adds new conditions to a gene. It can add a maximum of max_conds to the gene.
+#### Gene Deletion
+Deletion randomly removes conditions from a gene.
+#### Gene Recombination
+Recombination randomly changes the parameters of a condition in the gene to random values.
+#### Gene Class Mutation
+Class Mutation randomly assigns a new class to the gene.
+#### Gene Confidence Mutation
+Confidence Mutation randomly assigns a new confidence to the gene.
+### Fitness Computation
+The fitness computation is completely by using each chromosome in the population to classify all the hands provided for training. The actual fitness calculation itself is done within each chromosome.
