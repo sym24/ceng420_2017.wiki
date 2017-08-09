@@ -35,7 +35,8 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Gene Class Mutation](#gene-class-mutation)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Gene Confidence Mutation](#gene-confidence-mutation)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Fitness Computation](#fitness-computation)  
-
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[One v.s. All](#one-vs-all)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Paramters](#parameters)
 # Overview
 Inheritance and classes are heavily used to maintain a useful structure for the code. This doc tries to explain how all the classes fit together. I've structured the python code so that mostly all the classes are in separate files (except for CardProperty and Card, which are both in card.py). 
 # Cards and Hands
@@ -141,3 +142,45 @@ Class Mutation randomly assigns a new class to the gene.
 Confidence Mutation randomly assigns a new confidence to the gene.
 ### Fitness Computation
 The fitness computation is completely by using each chromosome in the population to classify all the hands provided for training. The actual fitness calculation itself is done within each chromosome.
+### One v.s. All
+One v.s. All mode is a feature that can be used to try learning the rules for classes one-at-time. What it does, is it forces all genes in the population to be a certain class. There are two ways to make classifications in this mode:
+1) Say that a hand belongs to this class
+2) Say that a hand doesn't belong to this class
+### Parameters
+When the Population Class is initialized, many parameters can be passed to it, at least three parameters MUST be passed to it. The three that must be passed are:
+1) **population_size**: The number of chromosomes in the initial population
+2) **max_genes**: The maximum number of genes per chromosome in the initial population
+3) **max_conds**: The maximum number of conditions per gene in the initial population
+All other parameters have default values. The following will attempt to adequately describe the function of each parameter.
+#### crossover_rate
+This parameter can range between (0,1). It contains the percentage of the population to be used in crossover. If this parameter is 50%, then half the population will be selected as parents to generate the same number of children. Since we can only have an integer number of parents or children, this number is rounded down, i.e., `parent/children_count = floor(crossover_rate*population_size)`. This can be further affected by the number of parents for each crossover event.
+#### mutate_rate
+This parameter can range between (0,1). It contains the probability that a mutation can occur. This can be used to control mutations across all varieties, without changing each individual probability.
+#### insert_rate_c
+This parameter can range between (0,1). It contains the probability that an individual [chromosome insertion](#chromosome-insertion) might occur.
+#### delete_rate_c
+This parameter can range between (0,1). It contains the probability that an individual [chromosome deletion](#chromosome-deletion) might occur.
+#### class_rate_c
+This parameter can range between (0,1). It contains the probability that the default class of a chromosome will [mutate](#chromosome-default-class-mutation).
+#### insert_rate_g
+This parameter can range between (0,1). It contains the probability that an individual [gene insertion](#gene-insertion) might occur.
+#### delete_rate_g
+This parameter can range between (0,1). It contains the probability that an individual [gene deletion](#gene-deletion) might occur.
+#### recomb_rate_g
+This parameter can range between (0,1). It contains the probability that an individual [gene recombination](#gene-recombination) might occur.
+#### class_rate_g
+This parameter can range between (0,1). It contains the probability that the class of a gene will [mutate](#gene-class-mutation).
+#### confidence_rate_g
+This parameter can range between (0,1). It contains the probability that the confidence of a gene will [mutate](#gene-confidence-mutation).
+#### rand_child
+This parameter is a whole number (integer >= 0). It can be used to generate random children with no parents at each generation. This can be used to add diversity to a population.
+#### parent_count
+This parameter is an integer >= 1. It can be used to control the number of parents required to generate children. E.G., if this parameter is 3, then 3 parents will be selected to generate 3 children, and this will continue until the required number of children has been generated.
+#### lifetime
+This parameter is an integer. It controls the maximum age before death for a chromosome. Once chromosomes reach this age, they will be deleted from the population. If this parameter is > 1, then chromosomes will only die from age, and not from poor fitness. By setting this property to -1, chromosomes can live forever, and will die if they don't have a good enough fitness.
+#### pop_limit
+This parameter is an integer. It controls the maximum amount of chromosomes allowed in a population. It can be used in conjunction with the [lifetime](#lifetime) parameter to limit the population size, as the population will most likely grow with each generation.
+#### one_vs_all
+This parameter is an integer. It is used to control the [one-vs-all](#one-vs-all) mode of the population. The value of the parameter is the class used for the \"one\". To deactivate this mode, set the parameter to -1.
+#### seed
+Can be any number. Used for repeatable random processes. 
