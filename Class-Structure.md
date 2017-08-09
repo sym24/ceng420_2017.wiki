@@ -4,7 +4,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;[CardProperty](#cardproperty)  
 &nbsp;&nbsp;&nbsp;&nbsp;[Card](#card)  
 &nbsp;&nbsp;&nbsp;&nbsp;[Hand](#hand)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Labelled Class v.s. Assigned Class](#labelled-class-vs-assigned-class)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Labelled Class v.s. Assigned Class](#labelled-class-vs-assigned-class)  
 [Genetic Algorithm/Programming Classes](#genetic-algorithmprogramming-classes)  
 &nbsp;&nbsp;&nbsp;&nbsp;[Condition](#condition)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Creating a New Condition](#creating-a-new-condition)  
