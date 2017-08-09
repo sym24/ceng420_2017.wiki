@@ -36,7 +36,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Gene Confidence Mutation](#gene-confidence-mutation)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Fitness Computation](#fitness-computation)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[One v.s. All](#one-vs-all)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Paramters](#parameters)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Parameters](#parameters)
 # Overview
 Inheritance and classes are heavily used to maintain a useful structure for the code. This doc tries to explain how all the classes fit together. I've structured the python code so that mostly all the classes are in separate files (except for CardProperty and Card, which are both in card.py). 
 # Cards and Hands
