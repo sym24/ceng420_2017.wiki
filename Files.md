@@ -9,7 +9,7 @@ These are the structures that we use to refer to the hands and cards read from C
 ## Genetic Algorithm
 These are the classes that handle the bulk of our algorithm.
 * [condition.py](../blob/master/condition.py) -> Condition base class, as well as all derived classes containing the actual conditions
-* [gene.py](../gene.py) -> Gene class
+* [gene.py](../blob/master/gene.py) -> Gene class
 * [chromosome.py](../blob/master/chromosome.py) -> Chromosome class
 * [population.py](../blob/master/population.py) -> Population class (contains your typical GA functions)
 # Scripts
