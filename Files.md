@@ -28,6 +28,10 @@ To generate the code, we use jinja2 templating. Here are all the files related t
 * [classifier.py](../blob/master/classifier.py) -> Generated file containing the best-trained chromosome. This file can't be run directly.
 * [classifier_template.py](../blob/master/templates/classifier_template.py) -> Template for python script [classifier.py](../blob/master/classifier.py). This file can't be run directly.
 * [codegen_test.py](../blob/master/codegen_test.py) -> Used to test the code generation. Can be run, needs no inputs. Generates a file [classifier_test.py](../blob/master/classifier_test.py)
+## Perfect Classifier for Labelling Test Set
+These scripts are used to determine the errors in our genetic rule-based classifier, by labelling the test set.
+* [ClassifyHands.m](../blob/master/ClassifyHands.m) -> Takes the input file 'test.csv,' and iterates through the hands, determining the class of each hand. The output file 'output.csv,' contains the ID and determined class of each hand. Note that the ID was changed manually in Excel before submission (to test accuracy), as Kaggle does not accept the scientific notation used by MATLAB.
+* [Check.m](../blob/master/Check.m) -> Takes two input matrices; 'GeneticOut,' and 'MLOut,' and compares them, creating a matrix of mislabelled hands ('specific_error').
 ## Miscellaneous
 Files containing miscellaneous functions.
 * [classify_hands.py](../blob/master/classify_hands.py) -> Originally just for classifying hands using the [classifier.py](../blob/master/classifier.py), but then extended to finding the distribution of the data in the training set, as well as for reading the [classifier.py](../blob/master/classifier.py) script into a Chromosome class.
